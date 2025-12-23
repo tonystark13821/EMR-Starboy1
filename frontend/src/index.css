@@ -1,0 +1,147 @@
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}
+
+/* =========================================
+   🖨️ PRINT LAYOUT STYLES (CORRECTED & FINAL)
+   ========================================= */
+
+/* 1. Standard Print Page Setup */
+@page {
+  size: A4;
+  margin: 10mm; /* Standard margin for clean printing */
+}
+
+/* 2. Screen Mode: Hide the print layout so it doesn't mess up the App UI */
+@media screen {
+  .print-only {
+    display: none !important;
+  }
+}
+
+/* 3. Print Mode: The "Blank Page" Fix & Layout Rules */
+@media print {
+  
+  /* Step A: Visually hide everything in the body by default */
+  /* This keeps the DOM structure but makes pixels invisible */
+  body * {
+    visibility: hidden; 
+  }
+
+  /* Step B: Reset Body & HTML to standard white page */
+  body, html {
+    background-color: white !important;
+    height: 100%; /* Force height to match page */
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden; /* Prevent scrollbars from printing */
+  }
+
+  /* Step C: Make ONLY the Print Layout (and its children) visible */
+  /* We use !important to override the blanket hide from Step A */
+  .print-only, .print-only * {
+    visibility: visible !important;
+  }
+
+  /* Step D: Position the print container */
+  .print-only {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    height: 100% !important; /* Take full height */
+    margin: 0 !important;
+    padding: 0 !important; 
+    z-index: 9999 !important; /* Ensure it sits on top */
+    background: white !important;
+    color: black !important;
+    font-family: 'Times New Roman', serif; /* Professional Font */
+  }
+
+  /* Step E: Remove Specific App UI Elements from Flow */
+  /* Using display: none completely removes them so they take no space */
+  nav, header, footer, .MuiDialog-root, .MuiPopover-root, .MuiSnackbar-root, button {
+    display: none !important;
+  }
+  
+  /* Step F: Ensure #root doesn't clip content */
+  /* This is critical for preventing blank pages */
+  #root {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  /* Step G: Prevent awkward table breaks */
+  tr, td, th {
+    page-break-inside: avoid;
+  }
+}

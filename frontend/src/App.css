@@ -1,0 +1,187 @@
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+/* Default Root Styles */
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}
+
+/* =================================================================
+   🛑 GLOBAL UI FIXES (HOPI GENERATOR & FORMS)
+   These rules force inputs to stay wide and readable.
+   ================================================================= */
+
+/* 1. FORCE DROPDOWNS TO BE READABLE 
+   This is the most important fix. It stops "1. Onset" from becoming "1...".
+   It forces every input to be at least 140px wide. */
+.MuiFormControl-root {
+  min-width: 140px !important;
+  width: 100%; /* Try to fill the grid cell */
+}
+
+/* 2. PREVENT LABEL TRUNCATION
+   Ensures labels like "3. Progression" don't get cut off. */
+.MuiInputLabel-root {
+  white-space: nowrap !important;
+}
+
+/* 3. FIX FOR CHIPS (Associated Symptoms)
+   Forces chips to wrap to the next line if there isn't enough space. */
+.MuiBox-root, .chip-container {
+  flex-wrap: wrap !important;
+}
+
+.MuiChip-root {
+  margin: 4px !important; /* Adds space around chips */
+  height: auto !important; /* Allows text inside chips to be fully visible */
+  padding: 6px !important;
+}
+
+/* 4. FIX FOR RADIO BUTTONS (Medication Response)
+   Allows radio buttons to stack vertically if horizontal space is tight. */
+.MuiRadioGroup-root {
+  flex-wrap: wrap !important;
+}
+
+/* 5. IMPROVE MODAL SCROLLING
+   Ensures the scrollbar looks clean and the modal doesn't clip content. */
+.MuiDialogContent-root {
+  scrollbar-width: thin;
+  scrollbar-color: #bdbdbd #f5f5f5;
+  padding: 24px !important;
+}
+
+/* 6. MOBILE RESPONSIVENESS
+   On small screens (phones), force everything to be full width. */
+@media (max-width: 600px) {
+  .MuiGrid-item {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+  
+  /* On mobile, force inputs to be 100% width so they are easy to tap */
+  .MuiFormControl-root {
+    min-width: 100% !important;
+  }
+}
+
+/* =================================================================
+   🖨️ PRINT MODE OVERRIDES
+   This ensures the #root container doesn't restrict the 
+   letterhead width when printing.
+   ================================================================= */
+@media print {
+  #root {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: left !important;
+    display: block !important; /* Ensure it isn't hidden if index.css tries to hide it */
+  }
+}
